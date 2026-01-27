@@ -18,21 +18,21 @@ build:
 requirements:
   host:
     - pip
-    - python >=3.6
+    - python {{ python_min }}
 
   run:
     - anaconda-client
     - conda-pack
     - jinja2
-    - python >=3.6
+    - python >={{ python_min }}
     - requests
-    - ruamel_yaml
+    - ruamel.yaml >=0.15
     - tornado >=4.2
     - tqdm
 
 test:
-  # requires:
-  #  - pip
+  requires:
+    - python {{ python_min }}
   imports:
     - anaconda_project
   commands:
